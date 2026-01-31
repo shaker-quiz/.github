@@ -1,0 +1,29 @@
+name: Test setup-node versions
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-node-version:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [latest, node]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (${{ matrix.node-version }})
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Show installed Node.js version
+        run: |
+          echo "Node version specifier: ${{ matrix.node-version }}"
+          echo "Installed Node.js version: $(node --version)"
+          echo "Installed npm version: $(npm --version)"
